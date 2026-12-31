@@ -186,22 +186,34 @@
       display: inline-block;
       font-family: 'Space Mono', monospace;
       font-size: 0.65rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      border: 1px solid var(--purple-dim);
-      color: var(--purple);
-      padding: 0.45rem 1rem;
+      border: 1px solid var(--purple);
+      color: #fff;
+      padding: 0.5rem 0.75rem;
       text-decoration: none;
       margin-top: 0.5rem;
       margin-bottom: 1.2rem;
-      background: var(--purple-glow);
+      background: var(--purple-dim);
       transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
 
+    button.download-btn {
+      line-height: inherit;
+      cursor: pointer;
+    }
+
     .download-btn:hover {
-      background: var(--purple-dim);
-      color: #fff;
+      background: var(--purple);
+      color: var(--bg);
       border-color: var(--purple);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 0.6rem;
+      margin-top: 1rem;
     }
 
     .project-images {
@@ -212,6 +224,7 @@
 
     .project-images.two-col { grid-template-columns: 1fr 1fr; }
     .project-images.one-col { grid-template-columns: 1fr; }
+    .project-images.solo { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
 
     .project-images img {
       width: 100%;
@@ -219,7 +232,7 @@
       display: block;
     }
 
-    .img-caption {
+    .project-content .img-caption {
       font-family: 'Space Mono', monospace;
       font-size: 0.65rem;
       color: var(--muted);
@@ -250,18 +263,18 @@
       font-size: 0.7rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      border: 1px solid var(--purple-dim);
-      color: var(--purple);
+      border: 1px solid var(--purple);
+      color: #fff;
       padding: 0.6rem 1.2rem;
       text-decoration: none;
       margin-bottom: 2.5rem;
-      background: var(--purple-glow);
+      background: var(--purple-dim);
       transition: background 0.2s, color 0.2s;
     }
 
     .resume-download:hover {
-      background: var(--purple-dim);
-      color: #fff;
+      background: var(--purple);
+      color: var(--bg);
     }
 
     .resume-img {
@@ -295,7 +308,13 @@
   <div id="page-portfolio" class="page active">
     <div class="intro-section">
       <div class="intro-text">
-        <p>Hey, welcome to my portfolio! I'm Sharjeel Malik, an Aerospace Engineering student at Embry-Riddle specializing in Astronautics. I serve as the Lead Engineer for ERPL's Project R.E.D., led a 4-member team in the conceptual design for Project Faraday, and conduct undergraduate research in rocket engine thermoacoustic instabilities. Please explore my projects below!</p>
+        <p>I am Sharjeel Malik, an aerospace engineering student at Embry-Riddle Aeronautical University, concentrating in rocket propulsion and graduating in May 2029. Since August 2025, I have worked in the Experimental Rocket Propulsion Laboratory (ERPL), where I have led two engine design teams and supported hot-fire testing of the lab's flight vehicle. I also conduct undergraduate research in CFD heat transfer and combustion instability. This portfolio covers seven projects spanning propulsion hardware, thermal and structural analysis, CFD, test automation, and design-build work.</p>
+        <div class="btn-row">
+          <a class="download-btn" href="portfolio/Malik_Sharjeel_Portfolio.pdf" download>↓ Download Full Portfolio (PDF)</a>
+          <a class="download-btn" href="https://www.linkedin.com/in/sharjeel-kashif-malik" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="download-btn" href="https://github.com/SharjeelKashifMalik" target="_blank" rel="noopener">GitHub ↗</a>
+          <button class="download-btn" type="button" title="sharjeel.k.malik@gmail.com" onclick="copyEmail(this)">Copy Email</button>
+        </div>
       </div>
       <img class="intro-photo" src="images/headshot.jpg" alt="Sharjeel Malik" />
     </div>
@@ -303,140 +322,198 @@
 
     <div class="projects">
 
-      <!-- PROJECT 1 -->
+      <!-- PROJECT 1: MOE -->
       <div class="project">
         <div class="project-header">
           <span class="project-num">01</span>
-          <span class="project-title">Film Cooling & Thermal Barrier Coating Analysis Framework</span>
+          <span class="project-title">Project MOE Flight Vehicle: Propulsion Hardware &amp; Hot-Fire Support</span>
         </div>
         <div class="project-tags">
-          <span class="tag">MATLAB</span>
-          <span class="tag">Thermal Analysis</span>
-          <span class="tag">Project R.E.D.</span>
-          <span class="tag">ERPL</span>
+          <span class="tag">Propulsion</span>
+          <span class="tag">Hardware Integration</span>
+          <span class="tag">Test Data Analysis</span>
         </div>
         <div class="project-content">
-          <p>To advance thermal analysis capabilities for Project R.E.D., I upgraded ERPL's legacy 1D regenerative cooling MATLAB solver by integrating custom models for liquid-film cooling and Polydimethylsiloxane (PDMS) thermal barrier coatings.</p>
-          <p>The film-cooling framework was developed using empirical relations from the Grisson paper and implemented as a modular, toggleable function within the core script to dynamically evaluate localized coolant-layer effectiveness and adiabatic wall-temperature reductions. To accurately capture the coupled thermal effects, I integrated a PDMS coating model directly into the main solver loop, adjusting the fundamental heat flux and wall temperature calculations based on operational data from other collegiate rocketry teams.</p>
-          <p>This combined numerical framework allows the propulsion team to run high-fidelity trade studies on composite thermal protection systems, characterizing critical heat fluxes and verifying engine survivability under nominal firing conditions.</p>
+          <p>Project MOE is the Experimental Rocket Propulsion Laboratory's (ERPL) liquid bipropellant flight vehicle, targeting 60,000 ft on a 2,200 lbf engine. Since January 2026, I have worked as a propulsion engineer across the Engines, Fluids, and Structures subteams, supporting the vehicle through horizontal hot-fire testing. Between hot fires, I assembled the eight-element flight-design injector more than 10 times and authored its assembly procedures to standardize the build. I also took part in an 8-hour, 3-person wet layup of the engine's composite overwrap, wrapping a silica layer and 12 axial and spiral carbon-fiber plies, and supported the build of the pyrotechnic igniters that lit the engine.</p>
+          <p>On the analysis side, I calculated feed-system pressure drops in Python using water-flow test data, helping the team verify tank pressures of 822 psi for LOX and 914 psi for fuel. After a successful horizontal hot fire, I reduced the raw sensor data in Python into propellant mass flow rates and O/F ratio.</p>
           <div class="project-images two-col">
             <div>
-              <img src="images/wall-temp-regen-pdms.png" alt="Computed Wall Temperatures – Regen and PDMS" />
-              <p class="img-caption">Regen + PDMS</p>
+              <img src="images/moe-injector.jpg" alt="Eight-Element Flight-Design Injector" />
+              <p class="img-caption">Eight-Element Flight-Design Injector</p>
             </div>
             <div>
-              <img src="images/wall-temp-regen-pdms-film.png" alt="Computed Wall Temperatures – Regen, PDMS, and Film" />
-              <p class="img-caption">Regen + PDMS + Film</p>
+              <img src="images/moe-wet-layup.jpg" alt="Composite Overwrap Wet Layup" />
+              <p class="img-caption">Composite Overwrap Wet Layup</p>
+            </div>
+          </div>
+          <div class="project-images solo">
+            <div>
+              <img src="images/moe-test-stand.jpg" alt="Sharjeel Malik beside the Project MOE test stand" />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PROJECT 2 -->
+      <!-- PROJECT 2: R.E.D. -->
       <div class="project">
         <div class="project-header">
           <span class="project-num">02</span>
-          <span class="project-title">Injector Manifold Finite Element Analysis</span>
+          <span class="project-title">Project R.E.D.: Regeneratively Cooled Engine Design</span>
         </div>
         <div class="project-tags">
-          <span class="tag">ANSYS</span>
-          <span class="tag">Structural Analysis</span>
-          <span class="tag">Project R.E.D.</span>
-          <span class="tag">ERPL</span>
+          <span class="tag">Thermal Analysis</span>
+          <span class="tag">FEA</span>
+          <span class="tag">Technical Leadership</span>
         </div>
         <div class="project-content">
-          <p>As part of Project R.E.D., I led the finite element analysis and contributed to the engineering design of a six-element swirl injector manifold for a regeneratively cooled liquid rocket engine. The manifold consists of three stacked plates that distribute propellants to the injector elements, with a fourth thrust plate that provides the structural interface with the engine test stand.</p>
-          <p>Working closely with the CAD designer, I helped guide key design decisions to balance injector performance, manufacturability using standard stock material sizes, in-house machining capabilities, and cost constraints. Using ANSYS Workbench 2026 R1 Student, I validated the manifold's structural integrity under nominal engine operating conditions through steady-state thermal and static structural analyses. The study evaluated the factor of safety and maximum deformation to verify that the assembly could withstand combined thermal and mechanical loading while satisfying the project's performance and manufacturing requirements.</p>
+          <p>Project R.E.D. is ERPL's regeneratively cooled ethanol/LOX rocket engine, a project I have worked on since August 2025. When I took over as Lead Engineer in May 2026, the previous lead had graduated, the GRCop-84 material sponsorship had fallen through, and the inherited regen cooling model no longer ran. I assembled a 4-member team to redesign the engine for AlSi10Mg additive manufacturing and rebuilt the MATLAB regen model myself, condensing more than 190 disorganized files into under 20 integrated scripts that form a full engine design tool. With it, I modeled PDMS silica deposits and Grissom film cooling, which cut heat flux by about 29% and wall temperatures by about 40% compared to regen cooling alone at the original flight-comparable operating conditions. When the lab rescoped R.E.D. into a pure-regen test article and dropped both methods, I reoptimized the operating conditions to run fuel-rich (1,500 lbf, 350 psi chamber pressure, O/F 0.5), reaching a peak wall temperature of 600 K against a 625 K limit with regen cooling alone.</p>
+          <p>I also ran thermal-structural FEA in ANSYS Workbench on the six-element swirl injector manifold to evaluate its stress and deformation under combined thermal and pressure loading. I defended the swirl injector and ethanol-over-kerosene trade studies in design reviews before ERPL's lead engineers. To close out my term, I presented the full-engine critical design review to 15+ ERPL members, and the lab adapted the design into a metal 3D-printed test engine, which is now in testing.</p>
           <div class="project-images two-col">
             <div>
-              <img src="images/manifold-geometry.png" alt="Injector manifold geometry in ANSYS" />
-              <p class="img-caption">Manifold Geometry – ANSYS Workbench</p>
+              <img src="images/wall-temp-regen-pdms-film.png" alt="Wall Temperatures with Regen, PDMS, and Film Cooling" />
+              <p class="img-caption">Wall Temperatures with Regen, PDMS, and Film Cooling</p>
             </div>
             <div>
-              <img src="images/manifold-fea.png" alt="Injector manifold total deformation FEA result" />
-              <p class="img-caption">Static Structural – Total Deformation</p>
+              <img src="images/manifold-fea.png" alt="Injector Manifold Total Deformation in ANSYS Workbench" />
+              <p class="img-caption">Injector Manifold Total Deformation in ANSYS Workbench</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PROJECT 3 -->
+      <!-- PROJECT 3: sCO2 -->
       <div class="project">
         <div class="project-header">
           <span class="project-num">03</span>
-          <span class="project-title">Automated Rocket Engine Sizing & Geometry Calculator</span>
+          <span class="project-title">Supercritical CO2 Heat Transfer CFD Study</span>
         </div>
         <div class="project-tags">
-          <span class="tag">MATLAB</span>
-          <span class="tag">NASA CEA</span>
-          <span class="tag">Autodesk Inventor</span>
-          <span class="tag">Project Faraday</span>
+          <span class="tag">CFD</span>
+          <span class="tag">ANSYS Fluent</span>
+          <span class="tag">HPC</span>
         </div>
         <div class="project-content">
-          <p>To streamline the conceptual development of Project Faraday, I built a comprehensive MATLAB engine sizing calculator that automates the geometric and performance design pipeline for a liquid bipropellant engine.</p>
-          <p>The framework utilizes a dynamic MATLAB wrapper to run NASA CEA on the fly, extracting real-time thermodynamic properties—including specific impulse (Isp), local Mach numbers, temperatures, and pressures—based on user-defined operational parameters such as thrust, chamber pressure, and O/F ratio. Using these outputs, the script calculates the core combustion chamber dimensions, propellant stay times, and contour profiles for the converging-diverging nozzle.</p>
-          <p>To bridge the gap between numerical analysis and CAD, the code automatically processes the continuous contour profile into discretized X, Y coordinate pairs and exports them directly into an organized Excel spreadsheet, enabling immediate, high-fidelity curve-splining within Autodesk Inventor.</p>
-          <div class="project-images two-col">
+          <p>In November 2026, I joined Embry-Riddle's Thermal Sciences Lab as an undergraduate researcher, tasked with extending my research group's published 6 mm supercritical CO2 heat transfer study to an 8 mm tube. I modeled CO2 cooled at 8 MPa in ANSYS Fluent using the k-ω SST turbulence model and real-gas properties on the university's Linux HPC cluster. A Grid Convergence Index study on three meshes ranging from 5.4M to 26M cells led me to select an 11.7M-cell mesh within 1.8% of the finest mesh's heat transfer at one-third of the run time.</p>
+          <p>I then expanded the group's parametric sweep from 8 to 24 inlet temperatures (20-65 °C) to close gaps in the data, automating every run on a 192-core cluster with Bash job chains and the PBS scheduler. After verifying mass and momentum conservation within 0.05% and energy conservation within 0.6%, I plotted the 8 mm results in MATLAB in the same format as the published 6 mm figures for direct comparison. I presented the findings to the research group in December 2026: the heat transfer coefficient peaked at 12.4 kW/m²K near the pseudocritical point, consistent with the trend observed in the 6 mm study.</p>
+          <div class="project-images one-col">
             <div>
-              <img src="images/faraday-matlab.png" alt="Project FARADAY MATLAB geometry visualization" />
-              <p class="img-caption">MATLAB Geometry Output – Project FARADAY</p>
+              <img src="images/sco2-heat-transfer.png" alt="Heat Transfer Coefficient Across the 24-Point Inlet Temperature Sweep" />
+              <p class="img-caption">Heat Transfer Coefficient Across the 24-Point Inlet Temperature Sweep</p>
             </div>
             <div>
-              <img src="images/faraday-cad.png" alt="Project FARADAY CAD cross-section" />
-              <p class="img-caption">Autodesk Inventor CAD model</p>
+              <img src="images/sco2-mesh-independence.png" alt="Grid Convergence Index Mesh Study (5.4M to 26M Cells)" />
+              <p class="img-caption">Grid Convergence Index Mesh Study (5.4M to 26M Cells)</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PROJECT 4 (was 3) -->
+      <!-- PROJECT 4: Faraday -->
       <div class="project">
         <div class="project-header">
           <span class="project-num">04</span>
-          <span class="project-title">Eigenvalue-Based Thermoacoustic Analysis of Rocket Engines</span>
+          <span class="project-title">Project Faraday: Liquid Bipropellant Engine Sizing Calculator</span>
         </div>
         <div class="project-tags">
-          <span class="tag">Research</span>
+          <span class="tag">Engine Design</span>
           <span class="tag">MATLAB</span>
-          <span class="tag">Combustion Instability</span>
-          <span class="tag">ERAU</span>
+          <span class="tag">CAD Automation</span>
         </div>
         <div class="project-content">
-          <p>To investigate thermoacoustic combustion instability in liquid rocket engines, I developed an analytical modeling framework that predicts acoustic mode behavior and thermal response within combustion chambers and nozzles.</p>
-          <p>Starting from the governing conservation equations for mass, momentum, and energy, I linearized the system and derived closed-form solutions describing pressure, velocity, and temperature perturbations under both rectangular and cylindrical boundary conditions. The framework employed eigenvalue analysis, separation of variables, and eigenfunction expansions to characterize acoustic stability, modal decay rates, and spatial mode shapes using sine and Bessel-function formulations appropriate for varying engine geometries.</p>
-          <p>To evaluate the coupling between combustion-driven heat release and chamber acoustics, I incorporated thermoacoustic stability concepts, including the Rayleigh criterion, establishing a mathematical foundation for predicting instability growth mechanisms in propulsion systems. The analytical formulation is currently being transitioned into a MATLAB-based computational solver.</p>
-          <a class="download-btn" href="papers/Malik_Sharjeel_DiscoveryDay_2026.pdf" download>↓ Download Research Paper</a>
-          <div class="project-images one-col">
+          <p>Project Faraday was a one-semester conceptual engine design project at ERPL, where I served as Lead Engineer from January to March 2026. I led a 4-member team from concept through critical design review for a 6,000 lbf, 1,000 psi chamber-pressure liquid bipropellant engine, sizing the combustion chamber and nozzle contours for an O/F ratio of 2.8 and perfect expansion at sea level.</p>
+          <p>To speed up the design process, I integrated NASA CEA with MATLAB to build a sizing framework that generates chamber and nozzle geometry automatically from thrust, chamber pressure, and O/F inputs. However, the updated geometry existed only in MATLAB, so every design change still had to be redrawn by hand in CAD. I extended the framework to export the chamber and nozzle contour points directly into Autodesk Inventor, enabling a new design to go from inputs to CAD without manual remodeling.</p>
+          <div class="project-images two-col">
             <div>
-              <img src="images/combustion-stability-poster.png" alt="Thermoacoustic stability research poster" />
-              <p class="img-caption">ERAU Undergraduate Research Poster – Spring 2026</p>
+              <img src="images/faraday-matlab.png" alt="Chamber and Nozzle Contour Generated in MATLAB" />
+              <p class="img-caption">Chamber and Nozzle Contour Generated in MATLAB</p>
+            </div>
+            <div>
+              <img src="images/faraday-cad.png" alt="Exported Contour Modeled in Autodesk Inventor" />
+              <p class="img-caption">Exported Contour Modeled in Autodesk Inventor</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PROJECT 5 -->
+      <!-- PROJECT 5: ROS 2 Draco test stand -->
       <div class="project">
         <div class="project-header">
           <span class="project-num">05</span>
+          <span class="project-title">Draco Test Stand Control Simulation in ROS 2</span>
+        </div>
+        <div class="project-tags">
+          <span class="tag">ROS 2</span>
+          <span class="tag">Python</span>
+          <span class="tag">Test Automation</span>
+        </div>
+        <div class="project-content">
+          <p>Over winter break 2026, I built a Python simulation of the control system for ERPL's Draco liquid engine test stand in ROS 2 Jazzy. I structured the stand as 14 nodes: 11 valves, a hot-fire sequencer that commands 8 of them, a sensor node that replays recorded test data, and a redline monitor that triggers an automatic abort when a reading crosses its limit.</p>
+          <p>I tested both a nominal run and an abort using real hot-fire data and synthetic data. To test the abort with real data, I lowered the chamber pressure limit to 490 psi so the hot fire would cross it. The redline monitor detected a chamber pressure of 496 psi, and the sequencer moved all 8 valves to a safe position without operator input. I took on the project to learn ROS 2 by applying it to a real system and to understand how test stand automation and safety logic are structured. A demo using real hot-fire data is available on YouTube, and the source code is available on GitHub.</p>
+          <div class="btn-row">
+            <a class="download-btn" href="https://youtu.be/KTi3Cj4elGc" target="_blank" rel="noopener">Watch Demo on YouTube ↗</a>
+            <a class="download-btn" href="https://github.com/SharjeelKashifMalik/draco_sim" target="_blank" rel="noopener">View Code on GitHub ↗</a>
+          </div>
+          <div class="project-images one-col">
+            <div>
+              <img src="images/ros2-nominal.png" alt="Nominal Hot-Fire Sequence Using Recorded Test Data" />
+              <p class="img-caption">Nominal Hot-Fire Sequence Using Recorded Test Data</p>
+            </div>
+            <div>
+              <img src="images/ros2-abort.png" alt="Automated Abort at 496 psi Against a Lowered 490 psi Limit" />
+              <p class="img-caption">Automated Abort at 496 psi Against a Lowered 490 psi Limit</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 6: Thermoacoustics -->
+      <div class="project">
+        <div class="project-header">
+          <span class="project-num">06</span>
+          <span class="project-title">Thermoacoustic Stability Analysis of Liquid Rocket Engines</span>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Combustion Stability</span>
+          <span class="tag">Acoustics</span>
+          <span class="tag">Numerical Methods</span>
+        </div>
+        <div class="project-content">
+          <p>In January 2026, I began an undergraduate research project, advised by my linear algebra professor, to model combustion instability in liquid rocket engines. Working on a two-person team, I derived the governing equations by hand, starting from conservation of mass, momentum, and energy, and reducing them to an acoustic wave equation with a flame heat-release term.</p>
+          <p>Our model describes the chamber's acoustic modes using cosine and Bessel functions and employs the Crocco n-tau flame model, in which heat release follows pressure with a short delay, to predict whether each mode grows or decays. We presented an early version at Embry-Riddle's Discovery Day 2026. I have since written a Python script that calculates each mode's frequency and growth rate with Newton-Raphson iteration and shows how flame delay changes which modes grow. A numerical model is currently under development to check these frequencies and growth rates independently of the hand-derived formulas, and we plan to submit the work to the AIAA Region II Student Conference in April 2027.</p>
+          <div class="btn-row">
+            <a class="download-btn" href="papers/Malik_Sharjeel_DiscoveryDay_2026.pdf" download>↓ Download Poster PDF</a>
+          </div>
+          <div class="project-images one-col">
+            <div>
+              <img src="images/combustion-stability-poster.png" alt="Discovery Day 2026 Research Poster (Early Model)" />
+              <p class="img-caption">Discovery Day 2026 Research Poster (Early Model)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 7: Closet -->
+      <div class="project">
+        <div class="project-header">
+          <span class="project-num">07</span>
           <span class="project-title">Custom Built-In Closet System</span>
         </div>
         <div class="project-tags">
-          <span class="tag">Autodesk Inventor</span>
-          <span class="tag">Woodworking</span>
-          <span class="tag">Mechanical Design</span>
+          <span class="tag">CAD</span>
+          <span class="tag">Design for Manufacturing</span>
+          <span class="tag">Fabrication</span>
         </div>
         <div class="project-content">
-          <p>To design and build a custom built-in residential closet system, I developed Autodesk Inventor CAD models for seven closet units across three bedrooms. The first two rooms each had one full-size closet and one half-width unit, while the third room had two full-size closets and one half-width unit. Each full-size closet measured 91 in × 39 in × 30 in (H × W × D) and was designed to maximize storage while fitting the available space. Prior to construction, every component was manually dimensioned to create a complete manufacturing layout.</p>
-          <p>The closet units were constructed from 3/4-inch Wood Plastic Composite (WPC) panels cut using a table saw and circular saw with a guide, then assembled using screws. Matching edge banding was applied to all exposed cut surfaces to restore the factory finish before final assembly. The completed installation included integrated sliding drawers and hanging rods, resulting in a custom storage solution tailored to the residence.</p>
+          <p>From April to July 2026, I designed and built 7 built-in closet units across 3 bedrooms of my home. The closets needed custom dimensions to fit the space, and having units that large custom-built was far too expensive, so I designed them myself. I modeled every unit in Autodesk Inventor, with the full-size units measuring 91 x 39 x 30 in, and dimensioned each part into a manufacturing layout to plan the cuts.</p>
+          <p>With my family's help, I then cut the 3/4 in wood-plastic composite panels on a table saw, assembled and edge-banded all 7 units, and installed integrated sliding drawers and hanging rods, with the finished units matching the final CAD design.</p>
           <div class="project-images two-col">
             <div>
-              <img src="images/closet-cad.jpg" alt="Closet system CAD model in Autodesk Inventor" />
-              <p class="img-caption">Autodesk Inventor CAD model</p>
+              <img src="images/closet-cad.jpg" alt="Full-Size Unit Modeled in Autodesk Inventor" />
+              <p class="img-caption">Full-Size Unit Modeled in Autodesk Inventor</p>
             </div>
             <div>
-              <img src="images/closet-irl.jpeg" alt="Completed closet installation" />
-              <p class="img-caption">Completed Installation</p>
+              <img src="images/closet-irl.jpeg" alt="Completed Built-In Units" />
+              <p class="img-caption">Completed Built-In Units</p>
             </div>
           </div>
         </div>
@@ -460,6 +537,16 @@
       document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
       document.getElementById('page-' + name).classList.add('active');
       document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    function copyEmail(button) {
+      const email = 'sharjeel.k.malik@gmail.com';
+      const show = text => { button.textContent = text; };
+      if (!navigator.clipboard) { show(email); return; }
+      navigator.clipboard.writeText(email).then(() => {
+        show('Copied!');
+        setTimeout(() => show('Copy Email'), 2000);
+      }).catch(() => show(email));
     }
   </script>
 
